@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css"/>
+<script src = "https://code./jquery-4.0.0.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
+
+
+
+</head>
+
+<body>
+
+<style>
+    html, body {
+      position: relative;
+      height: 100%;
+    }
+
+    body {
+      background: #ff8585;
+      font-family:
+        Helvetica Neue,
+        Helvetica,
+        Arial,
+        sans-serif;
+      font-size: 14px;
+      color: #00000000;
+      margin: 0;
+      padding: 0;
+    }
+
+    .swiper {
+      width: 750px;
+      height: 750px;
+    }
+
+    .swiper-slide {
+      text-align: center;
+      font-size: 18px;
+      background: #ffffff;
+
+      display: flex;
+      justify-content: center; /* 가로 길이 좌우 기준 정중앙 배치 */
+      align-items: center;     /* 세로 높이 상하 기준 정중앙 배치 */
+    }
+
+    .swiper-slide img {
+      display: block;
+      width: 450%;  /* 이미지 슬라이드 가로 길이 꽉 채움 */
+      height: 450%; /* 이미지 슬라이드 세로 높이 꽉 채움 */
+
+      object-fit: cover;  /* 이미지가 찌그러지지 않고 예쁜 비율을 유지하며 꽉 차도록 자름 */
+    }
+
+    .auto-btn {
+      position: absolute;
+      right: 20px;
+      bottom: 10px;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.6);
+      color: #ffffff;
+      padding: 25px 35px;
+      border-radius: 50px;
+      font-size: 30px;
+      cursor: pointer;
+      user-select: none;
+      transition: 0.2s;
+    }
+
+    .auto-btn:hover {
+      background: rgba(0, 0, 0, 0.8);
+    }
+  </style>
+
+  <!-- Swiper -->
+<div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+        <div class="swiper-slide"><iframe src="https://www.chosun.com/" width="750" height="750" alt="조선일보"></iframe></div>
+        <div class="swiper-slide"><iframe src="https://www.joongang.co.kr/" width="750" height="750" alt="중앙일보"></iframe></div>
+        <div class="swiper-slide"><iframe src="https://www.donga.com/" width="750" height="750" alt="동아일보"></iframe></div>
+        <div class="swiper-slide"><iframe src="https://news.kbs.co.kr/news/pc/main/main.html" width="750" height="750" alt="KBS 9시 뉴스"></iframe></div>
+        <div class="swiper-slide"><iframe src="https://imnews.imbc.com/pc_main.html" width="750" height="750" alt="MBC 뉴스"></iframe></div>
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-pagination"></div>
+    <div class="auto-btn" id="autoBtn" onClick="clickPlay()">Pause</div>
+</div>
+
+
+<script type="">
+
+    async function getData() {
+        try {
+            const response = await axios.get("https://jsonplaceholder.typicode.com/posts");
+            console.log("로딩 완료! ", response.data);
+      
+        for (let i = 0; i < response.data.length; i++) {
+            document.write((i+1) + ": " + response.data[i].body + "<br>");
+           //swiper.appendSlide('<div class="swiper-slide">' + '<img src="' + response.data[i].body + '">' + '</div>');
+        }
+      } catch (error) {
+        console.log("통신 실패 : ", error.message);
+        alert("데이터를 불러오는데 실패했습니다.와이파이나 LTE 연결 상태를 확인해주세요");
+      }
+    }
+    
+
+
+    function clickPlay() {
+
+      if (swiper.autoplay.running == true) {
+        swiper.autoplay.stop();
+        document.getElementById("autoBtn").innerText = "Start";
+      }
+
+      else {
+        swiper.autoplay.start();
+        document.getElementById("autoBtn").innerText = "Pause";
+      }
+
+    }
+
+    let swiper = new Swiper('.mySwiper', {
+
+      navigation: { //네비게이션, 옵션 추가
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',  // 방금 전 콤마 깜빡
+      },
+
+      pagination: {  //페이지네이션, 옵션 추가
+        el: '.swiper-pagination',
+        clickable: true,  //클릭하여 이동 가능  // 방금 전 콤마 깜빡
+      },
+
+      autoplay: {
+        delay: 10000, //10초 씩[마다] 이동
+        disableOnInteraction: false,
+      },
+
+    }
+  );
+</script>
+
+<form>
+  <input type="button" value="Axios 이용 외부 API 서버" onclick="getData();"/>
+</form>
+
+</body>
+</html>
